@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIToolDetect - كشف النصوص المكتوبة بالذكاء الاصطناعي بدقة 95%</title>
+    <meta name="description" content="أداة متطورة لكشف النصوص المكتوبة بواسطة ChatGPT والذكاء الاصطناعي، وفحص الانتحال، وتحليل جودة المحتوى بدقة تصل إلى 95%.">
+    <meta name="keywords" content="كشف الذكاء الاصطناعي, كشف ChatGPT, فحص الانتحال, تحليل النصوص, أدوات الذكاء الاصطناعي">
+    <meta name="author" content="AIToolDetect">
+    <meta property="og:title" content="AIToolDetect - كشف النصوص المكتوبة بالذكاء الاصطناعي">
+    <meta property="og:description" content="أداة متطورة لكشف النصوص المكتوبة بواسطة ChatGPT والذكاء الاصطناعي، وفحص الانتحال، وتحليل جودة المحتوى بدقة تصل إلى 95%.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://aitooldetect.com/">
+    <link rel="canonical" href="https://aitooldetect.com/">
+    <style>
+        :root {
+            --primary: #8A2BE2; /* Vibrant purple */
+            --primary-dark: #7A1BD2;
+            --secondary: #00F5FF; /* Electric cyan */
+            --dark-bg: #0A0A12;
+            --dark-card: #141424;
+            --dark-text: #FFFFFF;
+            --dark-muted: #A0A0C0;
+            --success: #00FF88; /* Neon green */
+            --warning: #FF6B6B; /* Coral pink */
+            --danger: #FF3366; /* Hot pink */
+            --gradient-primary: linear-gradient(135deg, #8A2BE2, #00F5FF);
+            --gradient-secondary: linear-gradient(45deg, #8A2BE2, #FF3366);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+            line-height: 1.6;
+            background: 
+                radial-gradient(circle at 10% 20%, rgba(138, 43, 226, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 245, 255, 0.1) 0%, transparent 20%),
+                var(--dark-bg);
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            background-color: var(--dark-card);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(138, 43, 226, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(138, 43, 226, 0.2);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-direction: row-reverse; /* RTL */
+        }
+        .logo img {
+            height: 40px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            flex-direction: row-reverse; /* RTL */
+        }
+        nav a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0; /* RTL */
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.3s ease;
+        }
+        nav a:hover {
+            color: var(--secondary);
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        .language-switcher select {
+            background: var(--dark-card);
+            color: var(--dark-text);
+            border: 1px solid var(--primary);
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        .language-switcher select:hover {
+            border-color: var(--secondary);
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+        }
+        .hero {
+            padding: 4rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--dark-card) 0%, rgba(20, 20, 36, 0.8) 100%);
+            border-radius: 20px;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(138, 43, 226, 0.3);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+            z-index: -1;
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--dark-muted);
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+        }
+        .btn {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(138, 43, 226, 0.6);
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .stat-card {
+            background: var(--dark-card);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-primary);
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.3);
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+        .main-tool {
+            background: var(--dark-card);
+            padding: 2rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            flex-direction: row-reverse; /* RTL */
+        }
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        textarea {
+            width: 100%;
+            height: 200px;
+            padding: 1rem;
+            background: rgba(20, 20, 36, 0.7);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            color: var(--dark-text);
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 15px rgba(0, 245, 255, 0.3);
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        .feature-card {
+            background: var(--dark-card);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            transition: transform 0.3s ease;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.2);
+        }
+        .feature-card h3 {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .blog-card {
+            background: var(--dark-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            transition: all 0.3s ease;
+        }
+        .blog-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.3);
+        }
+        .blog-content {
+            padding: 1.5rem;
+        }
+        .blog-content h3 {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        .blog-content p {
+            color: var(--dark-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        .read-more {
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .read-more:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        .page-content {
+            padding: 2rem 0;
+            line-height: 1.8;
+        }
+        .page-content h2 {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+        }
+        .page-content p {
+            margin-bottom: 1.5rem;
+            color: var(--dark-muted);
+        }
+        .contact-form {
+            background: var(--dark-card);
+            padding: 2rem;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 2rem auto;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark-text);
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(20, 20, 36, 0.7);
+            border: 1px solid var(--primary);
+            border-radius: 8px;
+            color: var(--dark-text);
+            transition: all 0.3s ease;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 10px rgba(0, 245, 255, 0.3);
+        }
+        .faq-item {
+            background: var(--dark-card);
+            margin-bottom: 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            transition: all 0.3s ease;
+        }
+        .faq-item:hover {
+            border-color: var(--primary);
+        }
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--dark-text);
+        }
+        .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            display: none;
+            color: var(--dark-muted);
+        }
+        /* AdSense Ready Placeholders */
+        .adsense-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 2rem 0;
+            min-height: 100px;
+        }
+        .adsense-placeholder {
+            background: rgba(20, 20, 36, 0.5);
+            border: 2px dashed var(--primary);
+            text-align: center;
+            padding: 2rem;
+            margin: 0 auto;
+            border-radius: 12px;
+            color: var(--dark-muted);
+            font-size: 0.9rem;
+            max-width: 728px;
+            width: 100%;
+        }
+        /* Footer styling */
+        footer {
+            background: var(--dark-card);
+            padding: 3rem 0 1rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(138, 43, 226, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        .footer-column h3 {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        .footer-column ul {
+            list-style: none;
+        }
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-column a {
+            color: var(--dark-muted);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .footer-column a:hover {
+            color: var(--secondary);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(138, 43, 226, 0.2);
+            color: var(--dark-muted);
+        }
+        /* Loading spinner */
+        .loading-spinner {
+            border: 3px solid rgba(138, 43, 226, 0.3);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .main-tool {
+                padding: 1.5rem;
+            }
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .adsense-placeholder {
+                max-width: 320px;
+                min-height: 50px;
+                padding: 1rem;
+            }
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        /* RTL Support */
+        html[dir="rtl"] {
+            text-align: right;
+        }
+        html[dir="rtl"] .header-container,
+        html[dir="rtl"] .tabs {
+            flex-direction: row-reverse;
+        }
+        html[dir="rtl"] .btn,
+        html[dir="rtl"] .tab-btn {
+            direction: rtl;
+        }
+        /* LTR Support */
+        html[dir="ltr"] {
+            text-align: left;
+        }
+        html[dir="ltr"] .header-container,
+        html[dir="ltr"] .tabs {
+            flex-direction: row;
+        }
+        html[dir="ltr"] nav a::after {
+            left: 0;
+            right: auto;
+        }
+        html[dir="ltr"] .btn,
+        html[dir="ltr"] .tab-btn {
+            direction: ltr;
+        }
+    </style>
+</head>
+<body>
+    <!-- AdSense Header - Ready for Google AdSense Code -->
+    <div class="adsense-container">
+        <div class="adsense-placeholder" id="adsense-header">
+            <!-- Google AdSense code will be placed here -->
+            <strong data-translate="adsense_header">مساحة إعلان Google AdSense</strong><br>
+            <span data-translate="adsense_header_desc">وحدة إعلانية 728x90 أو متجاوبة</span>
+        </div>
+    </div>
+    <header>
+        <div class="container header-container">
+            <!-- Logo -->
+            <a href="#" class="logo" onclick="showSection('home')">
+                <img src="https://lh3.googleusercontent.com/d/1fgtS4Fa9TIyvcoqIsa8nHAtJ-OVyFKZP=w500" alt="AIToolDetect">
+            </a>
+            <nav>
+                <ul>
+                    <li><a onclick="showSection('home')" data-translate="nav_home">الرئيسية</a></li>
+                    <li><a onclick="showSection('humanizer')" data-translate="nav_humanizer">تحويل النص لبشرية</a></li>
+                    <li><a onclick="showSection('blog')" data-translate="nav_blog">المدونة</a></li>
+                    <li><a onclick="showSection('about')" data-translate="nav_about">من نحن</a></li>
+                    <li><a onclick="showSection('contact')" data-translate="nav_contact">اتصل بنا</a></li>
+                    <li><a onclick="showSection('faq')" data-translate="nav_faq">الأسئلة الشائعة</a></li>
+                </ul>
+            </nav>
+            <div class="language-switcher">
+                <select id="languageSelect" onchange="changeLanguage(this.value)">
+                    <option value="ar" selected>العربية</option>
+                    <option value="en">English</option>
+                    <option value="fr">Français</option>
+                </select>
+            </div>
+        </div>
+    </header>
+    <main id="mainContent">
+        <!-- Home Page -->
+        <section id="home" class="home-page">
+            <div class="hero">
+                <div class="container">
+                    <h1 data-translate="hero_title">أداة متطورة للكشف عن النصوص المكتوبة بواسطة ChatGPT والذكاء الاصطناعي</h1>
+                    <p data-translate="hero_description">بدقة تصل إلى 95% في كشف المحتوى المولد بالذكاء الاصطناعي، مع تحليل متقدم لأكثر من 50 معياراً مختلفاً.</p>
+                    <button class="btn" onclick="scrollToAnalyzer()" data-translate="hero_cta">ابدأ التحليل الآن</button>
+                </div>
+            </div>
+            <div class="container">
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <div data-translate="stat_accuracy">دقة التحليل</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <div data-translate="stat_criteria">معيار تحليل</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10K+</div>
+                        <div data-translate="stat_analyzed">نص تم تحليله</div>
+                    </div>
+                </div>
+                <!-- AdSense Middle - Ready for Google AdSense Code -->
+                <div class="adsense-container">
+                    <div class="adsense-placeholder" id="adsense-middle">
+                        <!-- Google AdSense code will be placed here -->
+                        <strong data-translate="adsense_middle">مساحة إعلان Google AdSense</strong><br>
+                        <span data-translate="adsense_middle_desc">وحدة إعلانية 300x250 أو متجاوبة</span>
+                    </div>
+                </div>
+                <div class="main-tool" id="analyzer-tool">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="ai-detector" data-translate="tab_ai_detector">أدوات الذكاء الاصطناعي</button>
+                        <button class="tab-btn" data-tab="plagiarism" data-translate="tab_plagiarism">فحص الانتحال</button>
+                        <button class="tab-btn" data-tab="analyzer" data-translate="tab_analyzer">تحليل المحتوى</button>
+                    </div>
+                    <div class="tab-content active" id="ai-detector">
+                        <textarea id="textInput" data-translate-placeholder="ai_detector_placeholder">الصق النص هنا للكشف عن المحتوى المكتوب بالذكاء الاصطناعي...</textarea>
+                        <button class="btn" id="analyzeBtn" onclick="analyzeText()" data-translate="analyze_btn">تحليل النص</button>
+                        <div id="result" class="hidden">
+                            <div style="background: rgba(20, 20, 36, 0.8); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--primary);">
+                                <h4 id="analysisStatus" style="color: var(--secondary); margin-bottom: 1rem;" data-translate="analysis_status">جاري تحليل النص... قد يستغرق بضع ثوانٍ</h4>
+                                <div class="loading-spinner" id="loadingSpinner"></div>
+                                <div id="analysisResult" class="hidden">
+                                    <p><strong data-translate="analysis_result_label">نتيجة التحليل:</strong></p>
+                                    <p id="aiPercentage">0%</p>
+                                    <p id="humanText" data-translate="human_text">النص مكتوب بواسطة إنسان</p>
+                                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin-top: 1rem;">
+                                        <div>
+                                            <p><strong data-translate="word_count_label">عدد الكلمات</strong></p>
+                                            <p id="wordCount">0</p>
+                                        </div>
+                                        <div>
+                                            <p><strong data-translate="sentence_count_label">عدد الجمل</strong></p>
+                                            <p id="sentenceCount">0</p>
+                                        </div>
+                                        <div>
+                                            <p><strong data-translate="avg_sentence_length_label">متوسط طول الجملة</strong></p>
+                                            <p id="avgSentenceLength">0</p>
+                                        </div>
+                                        <div>
+                                            <p><strong data-translate="confidence_label">ثقة التحليل</strong></p>
+                                            <p id="confidence">0%</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="plagiarism">
+                        <textarea id="plagiarismInput" data-translate-placeholder="plagiarism_placeholder">الصق النص هنا لفحص الانتحال والسرقة الأدبية...</textarea>
+                        <button class="btn" onclick="checkPlagiarism()" data-translate="check_plagiarism_btn">فحص الانتحال</button>
+                        <div id="plagiarismResult" class="hidden">
+                            <div style="background: rgba(20, 20, 36, 0.8); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--primary);">
+                                <h4 style="color: var(--secondary); margin-bottom: 1rem;" data-translate="plagiarism_status">جاري فحص النص... قد يستغرق بضع ثوانٍ</h4>
+                                <div class="loading-spinner" id="plagiarismSpinner"></div>
+                                <div id="plagiarismDetails" class="hidden">
+                                    <p><strong data-translate="plagiarism_result_label">نتيجة فحص الانتحال:</strong></p>
+                                    <p><span id="similarity">0%</span> <span data-translate="similarity_label">نسبة التشابه</span></p>
+                                    <p><span id="originality">100%</span> <span data-translate="originality_label">نسبة الأصالة</span></p>
+                                    <p><span id="sources">0</span> <span data-translate="sources_label">مصادر مشابهة</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="tab-content" id="analyzer">
+                        <textarea id="contentInput" data-translate-placeholder="content_analyzer_placeholder">الصق النص هنا لتحليل جودة المحتوى وخصائصه...</textarea>
+                        <button class="btn" onclick="analyzeContent()" data-translate="analyze_content_btn">تحليل المحتوى</button>
+                        <div id="contentResult" class="hidden">
+                            <div style="background: rgba(20, 20, 36, 0.8); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--primary);">
+                                <h4 style="color: var(--secondary); margin-bottom: 1rem;" data-translate="content_analysis_status">جاري تحليل المحتوى...</h4>
+                                <div class="loading-spinner" id="contentSpinner"></div>
+                                <div id="contentDetails" class="hidden">
+                                    <p><strong data-translate="content_analysis_label">تحليل المحتوى:</strong></p>
+                                    <p><span id="readingLevel">0</span> <span data-translate="reading_level_label">مستوى القراءة</span></p>
+                                    <p><span id="emotionalBias">0%</span> <span data-translate="emotional_bias_label">الميل العاطفي</span></p>
+                                    <p><span id="keywordDensity">0%</span> <span data-translate="keyword_density_label">كثافة الكلمات</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h3 style="text-align: center; margin: 3rem 0; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;" data-translate="why_choose_title">لماذا تختار أداتنا؟</h3>
+                <div class="features">
+                    <div class="feature-card">
+                        <h3 data-translate="feature_instant_title">نتائج فورية</h3>
+                        <p data-translate="feature_instant_desc">احصل على نتائج تحليل دقيقة في غضون ثوانٍ معدودة</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3 data-translate="feature_advanced_title">تحليل متقدم</h3>
+                        <p data-translate="feature_advanced_desc">خوارزميات ذكية تفحص أكثر من 50 معياراً مختلفاً</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3 data-translate="feature_privacy_title">خصوصية كاملة</h3>
+                        <p data-translate="feature_privacy_desc">نصوصك لا يتم تخزينها أو مشاركتها مع أي طرف ثالث</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Humanizer Page -->
+        <section id="humanizer" class="humanizer-page hidden">
+            <div class="container">
+                <h2 data-translate="humanizer_title">تحويل النص لبشرية</h2>
+                <p data-translate="humanizer_description">قم بتحويل النصوص المكتوبة بالذكاء الاصطناعي إلى نصوص تبدو أكثر طبيعية وبشرية.</p>
+                <div class="main-tool">
+                    <textarea id="humanizeInput" data-translate-placeholder="humanize_placeholder">الصق النص هنا لتحويله إلى نص بشري...</textarea>
+                    <button class="btn" onclick="humanizeText()" data-translate="humanize_btn">تحويل النص</button>
+                    <div id="humanizeResult" class="hidden">
+                        <div style="background: rgba(20, 20, 36, 0.8); padding: 1.5rem; border-radius: 12px; border: 1px solid var(--primary); margin-top: 1rem;">
+                            <h4 style="color: var(--secondary); margin-bottom: 1rem;" data-translate="humanize_status">جاري تحويل النص...</h4>
+                            <div class="loading-spinner" id="humanizeSpinner"></div>
+                            <div id="humanizedText" class="hidden">
+                                <p><strong data-translate="humanized_result_label">النص المحول:</strong></p>
+                                <textarea readonly style="height: 150px; margin-top: 1rem;" id="humanizedOutput"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blog Page -->
+        <section id="blog" class="blog-page hidden">
+            <div class="container">
+                <h2 data-translate="blog_title">المدونة</h2>
+                <p data-translate="blog_description">أحدث المقالات والأخبار حول الذكاء الاصطناعي وتحليل النصوص.</p>
+                <!-- AdSense Blog - Ready for Google AdSense Code -->
+                <div class="adsense-container">
+                    <div class="adsense-placeholder" id="adsense-blog">
+                        <!-- Google AdSense code will be placed here -->
+                        <strong data-translate="adsense_blog">مساحة إعلان Google AdSense</strong><br>
+                        <span data-translate="adsense_blog_desc">وحدة إعلانية 300x600 أو متجاوبة</span>
+                    </div>
+                </div>
+                <div class="blog-grid">
+                    <div class="blog-card">
+                        <div class="blog-content">
+                            <h3 data-translate="article1_title">هل أدوات كشف الذكاء الاصطناعي زي AIToolDetect تقدر تكتشف كل شيء؟</h3>
+                            <p data-translate="article1_excerpt">يا جماعة، خليني أقول لكم بصراحة. مع كل الكلام عن ChatGPT والذكاء الاصطناعي، المحتوى اللي بيتكتب بالآلة بقى في كل مكان...</p>
+                            <a class="read-more" onclick="showSection('article1')" data-translate="read_more">اقرأ المزيد</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-content">
+                            <h3 data-translate="article2_title">5 نصائح تخلي كتابتك شبه الإنسان (حتى لو استخدمت الذكاء الاصطناعي)</h3>
+                            <p data-translate="article2_excerpt">في ظل كل المحتوى اللي بتكتبه الآلات، إزاي ممكن تخلي كتابتك مميزة ومختلفة؟ سواء كنت طالب أو بتكتب محتوى على الإنترنت...</p>
+                            <a class="read-more" onclick="showSection('article2')" data-translate="read_more">اقرأ المزيد</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-content">
+                            <h3 data-translate="article3_title">مستقبل الذكاء الاصطناعي: هل سيحل محل كُتّاب المحتوى أم يساعدهم؟</h3>
+                            <p data-translate="article3_excerpt">يا ترى، هل فكرت قبل كده في مستقبلنا مع الذكاء الاصطناعي؟ هل فعلاً هنصحى يوم نلاقي الـAI بيكتب كل حاجة...</p>
+                            <a class="read-more" onclick="showSection('article3')" data-translate="read_more">اقرأ المزيد</a>
+                        </div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-content">
+                            <h3 data-translate="article4_title">أهمية أدوات كشف الانتحال للحفاظ على مصداقيتك أونلاين</h3>
+                            <p data-translate="article4_excerpt">في عالم الإنترنت، المحتوى هو الملك، لكن للأسف، المحتوى المزيف والمنقول هو كمان منتشر. سواء كنت طالب بتكتب بحث...</p>
+                            <a class="read-more" onclick="showSection('article4')" data-translate="read_more">اقرأ المزيد</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Page -->
+        <section id="about" class="about-page hidden">
+            <div class="container page-content">
+                <h2 data-translate="about_title">من نحن</h2>
+                <p data-translate="about_p1">AIToolDetect هي منصة متطورة متخصصة في كشف النصوص المكتوبة بواسطة الذكاء الاصطناعي. نحن فريق من الخبراء في مجال الذكاء الاصطناعي وتحليل النصوص، نعمل على تطوير أدوات دقيقة وموثوقة لمساعدة المستخدمين في التمييز بين المحتوى البشري والمحتوى المولد آلياً.</p>
+                <p data-translate="about_p2">تأسست شركتنا في عام 2023 استجابة للحاجة المتزايدة لأدوات كشف الذكاء الاصطناعي في ظل الانتشار الواسع لتقنيات مثل ChatGPT وGPT-4. نحن نؤمن بأهمية الشفافية والأصالة في المحتوى الرقمي، ونسعى لتوفير الأدوات اللازمة للحفاظ على جودة ومصداقية المحتوى.</p>
+                <p data-translate="about_p3">رؤيتنا هي أن نكون الرائدين عالمياً في مجال كشف المحتوى المولد بالذكاء الاصطناعي، ومساعدة المؤسسات التعليمية والشركات والأفراد في الحفاظ على أصالة المحتوى وجودته.</p>
+            </div>
+        </section>
+
+        <!-- Contact Page -->
+        <section id="contact" class="contact-page hidden">
+            <div class="container page-content">
+                <h2 data-translate="contact_title">اتصل بنا</h2>
+                <p data-translate="contact_description">نحن هنا لمساعدتك! إذا كان لديك أي استفسارات أو اقتراحات، لا تتردد في التواصل معنا.</p>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-translate="contact_name_label">الاسم</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-translate="contact_email_label">البريد الإلكتروني</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" data-translate="contact_subject_label">الموضوع</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-translate="contact_message_label">الرسالة</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" data-translate="contact_send_btn">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Page -->
+        <section id="faq" class="faq-page hidden">
+            <div class="container page-content">
+                <h2 data-translate="faq_title">الأسئلة الشائعة</h2>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-translate="faq1_question">ما هي دقة أداة كشف الذكاء الاصطناعي؟</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-translate="faq1_answer">تصل دقة أداتنا إلى 95% في كشف النصوص المكتوبة بالذكاء الاصطناعي. نحن نستخدم خوارزميات متطورة تحلل أكثر من 50 معياراً مختلفاً لتحديد ما إذا كان النص مكتوباً بواسطة إنسان أم آلة.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-translate="faq2_question">هل يتم حفظ النصوص التي أقوم بتحليلها؟</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-translate="faq2_answer">لا، نحن نحترم خصوصيتك تماماً. جميع النصوص التي تقوم بتحليلها لا يتم حفظها أو تخزينها على خوادمنا. يتم معالجة النص فقط لإجراء التحليل ثم يتم حذفه فوراً.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-translate="faq3_question">ما هي أنواع النصوص التي يمكن تحليلها؟</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-translate="faq3_answer">يمكن لأداتنا تحليل جميع أنواع النصوص باللغات المختلفة، بما في ذلك المقالات، الأبحاث، المحتوى التسويقي، المنشورات على وسائل التواصل الاجتماعي، والمزيد.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span data-translate="faq4_question">هل الخدمة مجانية؟</span>
+                        <span>+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p data-translate="faq4_answer">نعم، نحن نقدم خدمة مجانية للاستخدام الأساسي. يمكنك تحليل النصوص دون أي رسوم. كما نخطط لإطلاق خطط مدفوعة في المستقبل للمستخدمين الذين يحتاجون لميزات متقدمة أكثر.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Article Pages -->
+        <section id="article1" class="article-page hidden">
+            <div class="container page-content">
+                <h2 data-translate="article1_full_title">هل أدوات كشف الذكاء الاصطناعي زي AIToolDetect تقدر تكتشف كل شيء؟</h2>
+                <p data-translate="article1_p1">يا جماعة، خليني أقول لكم بصراحة. مع كل الكلام عن ChatGPT والذكاء الاصطناعي، المحتوى اللي بيتكتب بالآلة بقى في كل مكان. زمان كنا بنعرف الفرق، لكن دلوقتي الموضوع بقى صعب. هنا بيجي دور أدوات زي AIToolDetect. لكن هل فكرت مرة إزاي الأدوات دي بتشتغل بالضبط؟ وهل فعلاً ما فيش طريقة نخدعها؟</p>
+                <p data-translate="article1_p2">شوف، أدوات الكشف دي مش بتشتغل بالسحر. هي بتعتمد على خوارزميات معقدة جداً، بتدور على علامات معينة في الكتابة. ببساطة، الذكاء الاصطناعي بيكتب بطريقة "متقنة" زيادة عن اللزوم. يعني الجمل شبه بعض، والكلمات متوقعة، ومافيش أي لمسة شخصية. إحنا كبشر، بنكتب بشكل مختلف، بنغلط وبنستخدم تعبيرات فريدة.</p>
+                <button class="btn" onclick="showSection('blog')" data-translate="back_to_blog">العودة إلى المدونة</button>
+            </div>
+        </section>
+
+        <section id="article2" class="article-page hidden">
+            <div class="container page-content">
+                <h2 data-translate="article2_full_title">5 نصائح تخلي كتابتك شبه الإنسان (حتى لو استخدمت الذكاء الاصطناعي)</h2>
+                <p data-translate="article2_p1">في ظل كل المحتوى اللي بتكتبه الآلات، إزاي ممكن تخلي كتابتك مميزة ومختلفة؟ سواء كنت طالب أو بتكتب محتوى على الإنترنت، مهم جداً تخلي كتابتك ليها روح. خلينا نشوف 5 نصائح تخليك تكتب محتوى أصلي وحقيقي.</p>
+                <p data-translate="article2_p2"><strong>1. حط بصمتك الشخصية:</strong> الذكاء الاصطناعي ما عندوش تجارب شخصية. يعني هو ما سافرش، ولا حب، ولا مر بتجارب زينا. استغل النقطة دي! احكي قصة حصلت معاك، أو شارك رأي مختلف، أو حتى اذكر موقف شخصي. ده بيخلي القارئ يحس إنه بيتكلم مع إنسان بجد.</p>
+                <button class="btn" onclick="showSection('blog')" data-translate="back_to_blog">العودة إلى المدونة</button>
+            </div>
+        </section>
+
+        <section id="article3" class="article-page hidden">
+            <div class="container page-content">
+                <h2 data-translate="article3_full_title">مستقبل الذكاء الاصطناعي: هل سيحل محل كُتّاب المحتوى أم يساعدهم؟</h2>
+                <p data-translate="article3_p1">يا ترى، هل فكرت قبل كده في مستقبلنا مع الذكاء الاصطناعي؟ هل فعلاً هنصحى يوم نلاقي الـAI بيكتب كل حاجة، وإحنا قاعدين نتفرج؟ موضوع الذكاء الاصطناعي في تحليل المحتوى وكتابته بقى من أهم المواضيع في عالم الـSEO والتسويق.</p>
+                <button class="btn" onclick="showSection('blog')" data-translate="back_to_blog">العودة إلى المدونة</button>
+            </div>
+        </section>
+
+        <section id="article4" class="article-page hidden">
+            <div class="container page-content">
+                <h2 data-translate="article4_full_title">أهمية أدوات كشف الانتحال للحفاظ على مصداقيتك أونلاين</h2>
+                <p data-translate="article4_p1">في عالم الإنترنت، المحتوى هو الملك، لكن للأسف، المحتوى المزيف والمنقول هو كمان منتشر. سواء كنت طالب بتكتب بحث، أو صاحب موقع بتنشر محتوى، أو حتى كاتب محتوى محترف، مهم جداً تتأكد إن شغلك أصلي ومش منقول من حد تاني.</p>
+                <button class="btn" onclick="showSection('blog')" data-translate="back_to_blog">العودة إلى المدونة</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3 data-translate="footer_links_title">روابط سريعة</h3>
+                    <ul>
+                        <li><a onclick="showSection('home')" data-translate="nav_home">الرئيسية</a></li>
+                        <li><a onclick="showSection('humanizer')" data-translate="nav_humanizer">تحويل النص لبشرية</a></li>
+                        <li><a onclick="showSection('blog')" data-translate="nav_blog">المدونة</a></li>
+                        <li><a onclick="showSection('about')" data-translate="nav_about">من نحن</a></li>
+                        <li><a onclick="showSection('contact')" data-translate="nav_contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-translate="footer_legal_title">قانوني</h3>
+                    <ul>
+                        <li><a onclick="showSection('privacy')" data-translate="footer_privacy">سياسة الخصوصية</a></li>
+                        <li><a onclick="showSection('terms')" data-translate="footer_terms">شروط الخدمة</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 data-translate="footer_contact_title">تواصل</h3>
+                    <ul>
+                        <li><a href="https://twitter.com/aitooldetect" target="_blank" data-translate="footer_twitter">تويتر</a></li>
+                        <li><a href="https://linkedin.com/company/aitooldetect" target="_blank" data-translate="footer_linkedin">لينكدإن</a></li>
+                        <li><a href="mailto:info@aitooldetect.com" data-translate="footer_email">البريد الإلكتروني</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p data-translate="footer_copyright">© 2024 AIToolDetect. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Language translations
+        const translations = {
+            ar: {
+                // Navigation
+                nav_home: "الرئيسية",
+                nav_humanizer: "تحويل النص لبشرية",
+                nav_blog: "المدونة",
+                nav_about: "من نحن",
+                nav_contact: "اتصل بنا",
+                nav_faq: "الأسئلة الشائعة",
+                
+                // Hero section
+                hero_title: "أداة متطورة للكشف عن النصوص المكتوبة بواسطة ChatGPT والذكاء الاصطناعي",
+                hero_description: "بدقة تصل إلى 95% في كشف المحتوى المولد بالذكاء الاصطناعي، مع تحليل متقدم لأكثر من 50 معياراً مختلفاً.",
+                hero_cta: "ابدأ التحليل الآن",
+                
+                // Stats
+                stat_accuracy: "دقة التحليل",
+                stat_criteria: "معيار تحليل",
+                stat_analyzed: "نص تم تحليله",
+                
+                // Tabs
+                tab_ai_detector: "أدوات الذكاء الاصطناعي",
+                tab_plagiarism: "فحص الانتحال",
+                tab_analyzer: "تحليل المحتوى",
+                
+                // Placeholders
+                ai_detector_placeholder: "الصق النص هنا للكشف عن المحتوى المكتوب بالذكاء الاصطناعي...",
+                plagiarism_placeholder: "الصق النص هنا لفحص الانتحال والسرقة الأدبية...",
+                content_analyzer_placeholder: "الصق النص هنا لتحليل جودة المحتوى وخصائصه...",
+                humanize_placeholder: "الصق النص هنا لتحويله إلى نص بشري...",
+                
+                // Buttons
+                analyze_btn: "تحليل النص",
+                check_plagiarism_btn: "فحص الانتحال",
+                analyze_content_btn: "تحليل المحتوى",
+                humanize_btn: "تحويل النص",
+                
+                // Analysis results
+                analysis_status: "جاري تحليل النص... قد يستغرق بضع ثوانٍ",
+                analysis_result_label: "نتيجة التحليل:",
+                human_text: "النص مكتوب بواسطة إنسان",
+                ai_text: "النص مكتوب بواسطة الذكاء الاصطناعي",
+                word_count_label: "عدد الكلمات",
+                sentence_count_label: "عدد الجمل",
+                avg_sentence_length_label: "متوسط طول الجملة",
+                confidence_label: "ثقة التحليل",
+                
+                // Plagiarism results
+                plagiarism_status: "جاري فحص النص... قد يستغرق بضع ثوانٍ",
+                plagiarism_result_label: "نتيجة فحص الانتحال:",
+                similarity_label: "نسبة التشابه",
+                originality_label: "نسبة الأصالة",
+                sources_label: "مصادر مشابهة",
+                
+                // Content analysis results
+                content_analysis_status: "جاري تحليل المحتوى...",
+                content_analysis_label: "تحليل المحتوى:",
+                reading_level_label: "مستوى القراءة",
+                emotional_bias_label: "الميل العاطفي",
+                keyword_density_label: "كثافة الكلمات",
+                
+                // Humanizer
+                humanizer_title: "تحويل النص لبشرية",
+                humanizer_description: "قم بتحويل النصوص المكتوبة بالذكاء الاصطناعي إلى نصوص تبدو أكثر طبيعية وبشرية.",
+                humanize_status: "جاري تحويل النص...",
+                humanized_result_label: "النص المحول:",
+                
+                // Features
+                why_choose_title: "لماذا تختار أداتنا؟",
+                feature_instant_title: "نتائج فورية",
+                feature_instant_desc: "احصل على نتائج تحليل دقيقة في غضون ثوانٍ معدودة",
+                feature_advanced_title: "تحليل متقدم",
+                feature_advanced_desc: "خوارزميات ذكية تفحص أكثر من 50 معياراً مختلفاً",
+                feature_privacy_title: "خصوصية كاملة",
+                feature_privacy_desc: "نصوصك لا يتم تخزينها أو مشاركتها مع أي طرف ثالث",
+                
+                // Blog
+                blog_title: "المدونة",
+                blog_description: "أحدث المقالات والأخبار حول الذكاء الاصطناعي وتحليل النصوص.",
+                read_more: "اقرأ المزيد",
+                back_to_blog: "العودة إلى المدونة",
+                
+                // About
+                about_title: "من نحن",
+                about_p1: "AIToolDetect هي منصة متطورة متخصصة في كشف النصوص المكتوبة بواسطة الذكاء الاصطناعي. نحن فريق من الخبراء في مجال الذكاء الاصطناعي وتحليل النصوص، نعمل على تطوير أدوات دقيقة وموثوقة لمساعدة المستخدمين في التمييز بين المحتوى البشري والمحتوى المولد آلياً.",
+                about_p2: "تأسست شركتنا في عام 2023 استجابة للحاجة المتزايدة لأدوات كشف الذكاء الاصطناعي في ظل الانتشار الواسع لتقنيات مثل ChatGPT وGPT-4. نحن نؤمن بأهمية الشفافية والأصالة في المحتوى الرقمي، ونسعى لتوفير الأدوات اللازمة للحفاظ على جودة ومصداقية المحتوى.",
+                about_p3: "رؤيتنا هي أن نكون الرائدين عالمياً في مجال كشف المحتوى المولد بالذكاء الاصطناعي، ومساعدة المؤسسات التعليمية والشركات والأفراد في الحفاظ على أصالة المحتوى وجودته.",
+                
+                // Contact
+                contact_title: "اتصل بنا",
+                contact_description: "نحن هنا لمساعدتك! إذا كان لديك أي استفسارات أو اقتراحات، لا تتردد في التواصل معنا.",
+                contact_name_label: "الاسم",
+                contact_email_label: "البريد الإلكتروني",
+                contact_subject_label: "الموضوع",
+                contact_message_label: "الرسالة",
+                contact_send_btn: "إرسال الرسالة",
+                contact_success: "شكرًا لرسالتك! سنقوم بالتواصل معك في أقرب وقت ممكن.",
+                
+                // FAQ
+                faq_title: "الأسئلة الشائعة",
+                faq1_question: "ما هي دقة أداة كشف الذكاء الاصطناعي؟",
+                faq1_answer: "تصل دقة أداتنا إلى 95% في كشف النصوص المكتوبة بالذكاء الاصطناعي. نحن نستخدم خوارزميات متطورة تحلل أكثر من 50 معياراً مختلفاً لتحديد ما إذا كان النص مكتوباً بواسطة إنسان أم آلة.",
+                faq2_question: "هل يتم حفظ النصوص التي أقوم بتحليلها؟",
+                faq2_answer: "لا، نحن نحترم خصوصيتك تماماً. جميع النصوص التي تقوم بتحليلها لا يتم حفظها أو تخزينها على خوادمنا. يتم معالجة النص فقط لإجراء التحليل ثم يتم حذفه فوراً.",
+                faq3_question: "ما هي أنواع النصوص التي يمكن تحليلها؟",
+                faq3_answer: "يمكن لأداتنا تحليل جميع أنواع النصوص باللغات المختلفة، بما في ذلك المقالات، الأبحاث، المحتوى التسويقي، المنشورات على وسائل التواصل الاجتماعي، والمزيد.",
+                faq4_question: "هل الخدمة مجانية؟",
+                faq4_answer: "نعم، نحن نقدم خدمة مجانية للاستخدام الأساسي. يمكنك تحليل النصوص دون أي رسوم. كما نخطط لإطلاق خطط مدفوعة في المستقبل للمستخدمين الذين يحتاجون لميزات متقدمة أكثر.",
+                
+                // Footer
+                footer_links_title: "روابط سريعة",
+                footer_legal_title: "قانوني",
+                footer_contact_title: "تواصل",
+                footer_privacy: "سياسة الخصوصية",
+                footer_terms: "شروط الخدمة",
+                footer_twitter: "تويتر",
+                footer_linkedin: "لينكدإن",
+                footer_email: "البريد الإلكتروني",
+                footer_copyright: "© 2024 AIToolDetect. جميع الحقوق محفوظة.",
+                
+                // AdSense
+                adsense_header: "مساحة إعلان Google AdSense",
+                adsense_header_desc: "وحدة إعلانية 728x90 أو متجاوبة",
+                adsense_middle: "مساحة إعلان Google AdSense",
+                adsense_middle_desc: "وحدة إعلانية 300x250 أو متجاوبة",
+                adsense_blog: "مساحة إعلان Google AdSense",
+                adsense_blog_desc: "وحدة إعلانية 300x600 أو متجاوبة",
+                
+                // Articles
+                article1_title: "هل أدوات كشف الذكاء الاصطناعي زي AIToolDetect تقدر تكتشف كل شيء؟",
+                article1_excerpt: "يا جماعة، خليني أقول لكم بصراحة. مع كل الكلام عن ChatGPT والذكاء الاصطناعي، المحتوى اللي بيتكتب بالآلة بقى في كل مكان...",
+                article2_title: "5 نصائح تخلي كتابتك شبه الإنسان (حتى لو استخدمت الذكاء الاصطناعي)",
+                article2_excerpt: "في ظل كل المحتوى اللي بتكتبه الآلات، إزاي ممكن تخلي كتابتك مميزة ومختلفة؟ سواء كنت طالب أو بتكتب محتوى على الإنترنت...",
+                article3_title: "مستقبل الذكاء الاصطناعي: هل سيحل محل كُتّاب المحتوى أم يساعدهم؟",
+                article3_excerpt: "يا ترى، هل فكرت قبل كده في مستقبلنا مع الذكاء الاصطناعي؟ هل فعلاً هنصحى يوم نلاقي الـAI بيكتب كل حاجة...",
+                article4_title: "أهمية أدوات كشف الانتحال للحفاظ على مصداقيتك أونلاين",
+                article4_excerpt: "في عالم الإنترنت، المحتوى هو الملك، لكن للأسف، المحتوى المزيف والمنقول هو كمان منتشر. سواء كنت طالب بتكتب بحث..."
+            },
+            en: {
+                // Navigation
+                nav_home: "Home",
+                nav_humanizer: "Text Humanizer",
+                nav_blog: "Blog",
+                nav_about: "About Us",
+                nav_contact: "Contact",
+                nav_faq: "FAQ",
+                
+                // Hero section
+                hero_title: "Advanced Tool for Detecting AI-Generated Text with 95% Accuracy",
+                hero_description: "Detect AI-generated content with up to 95% accuracy using advanced analysis of over 50 different criteria.",
+                hero_cta: "Start Analysis Now",
+                
+                // Stats
+                stat_accuracy: "Analysis Accuracy",
+                stat_criteria: "Analysis Criteria",
+                stat_analyzed: "Texts Analyzed",
+                
+                // Tabs
+                tab_ai_detector: "AI Detection Tools",
+                tab_plagiarism: "Plagiarism Check",
+                tab_analyzer: "Content Analysis",
+                
+                // Placeholders
+                ai_detector_placeholder: "Paste text here to detect AI-generated content...",
+                plagiarism_placeholder: "Paste text here to check for plagiarism...",
+                content_analyzer_placeholder: "Paste text here to analyze content quality and characteristics...",
+                humanize_placeholder: "Paste text here to humanize it...",
+                
+                // Buttons
+                analyze_btn: "Analyze Text",
+                check_plagiarism_btn: "Check Plagiarism",
+                analyze_content_btn: "Analyze Content",
+                humanize_btn: "Humanize Text",
+                
+                // Analysis results
+                analysis_status: "Analyzing text... This may take a few seconds",
+                analysis_result_label: "Analysis Result:",
+                human_text: "Text written by human",
+                ai_text: "Text written by AI",
+                word_count_label: "Word Count",
+                sentence_count_label: "Sentence Count",
+                avg_sentence_length_label: "Average Sentence Length",
+                confidence_label: "Analysis Confidence",
+                
+                // Plagiarism results
+                plagiarism_status: "Checking text... This may take a few seconds",
+                plagiarism_result_label: "Plagiarism Check Result:",
+                similarity_label: "Similarity Rate",
+                originality_label: "Originality Rate",
+                sources_label: "Similar Sources",
+                
+                // Content analysis results
+                content_analysis_status: "Analyzing content...",
+                content_analysis_label: "Content Analysis:",
+                reading_level_label: "Reading Level",
+                emotional_bias_label: "Emotional Bias",
+                keyword_density_label: "Keyword Density",
+                
+                // Humanizer
+                humanizer_title: "Text Humanizer",
+                humanizer_description: "Convert AI-generated text to more natural, human-like content.",
+                humanize_status: "Humanizing text...",
+                humanized_result_label: "Humanized Text:",
+                
+                // Features
+                why_choose_title: "Why Choose Our Tool?",
+                feature_instant_title: "Instant Results",
+                feature_instant_desc: "Get accurate analysis results in seconds",
+                feature_advanced_title: "Advanced Analysis",
+                feature_advanced_desc: "Smart algorithms analyze over 50 different criteria",
+                feature_privacy_title: "Complete Privacy",
+                feature_privacy_desc: "Your texts are not stored or shared with any third party",
+                
+                // Blog
+                blog_title: "Blog",
+                blog_description: "Latest articles and news about artificial intelligence and text analysis.",
+                read_more: "Read More",
+                back_to_blog: "Back to Blog",
+                
+                // About
+                about_title: "About Us",
+                about_p1: "AIToolDetect is an advanced platform specialized in detecting AI-generated text. We are a team of experts in artificial intelligence and text analysis, working to develop accurate and reliable tools to help users distinguish between human and AI-generated content.",
+                about_p2: "Our company was founded in 2023 in response to the growing need for AI detection tools amid the widespread adoption of technologies like ChatGPT and GPT-4. We believe in the importance of transparency and authenticity in digital content, and we strive to provide the necessary tools to maintain content quality and credibility.",
+                about_p3: "Our vision is to be global leaders in AI-generated content detection, helping educational institutions, companies, and individuals maintain content authenticity and quality.",
+                
+                // Contact
+                contact_title: "Contact Us",
+                contact_description: "We're here to help! If you have any questions or suggestions, don't hesitate to contact us.",
+                contact_name_label: "Name",
+                contact_email_label: "Email",
+                contact_subject_label: "Subject",
+                contact_message_label: "Message",
+                contact_send_btn: "Send Message",
+                contact_success: "Thank you for your message! We will contact you as soon as possible.",
+                
+                // FAQ
+                faq_title: "Frequently Asked Questions",
+                faq1_question: "What is the accuracy of the AI detection tool?",
+                faq1_answer: "Our tool achieves up to 95% accuracy in detecting AI-generated text. We use advanced algorithms that analyze over 50 different criteria to determine whether text was written by a human or machine.",
+                faq2_question: "Are the texts I analyze saved?",
+                faq2_answer: "No, we completely respect your privacy. All texts you analyze are not saved or stored on our servers. Text is processed only for analysis and then immediately deleted.",
+                faq3_question: "What types of texts can be analyzed?",
+                faq3_answer: "Our tool can analyze all types of text in different languages, including articles, research papers, marketing content, social media posts, and more.",
+                faq4_question: "Is the service free?",
+                faq4_answer: "Yes, we offer a free service for basic use. You can analyze texts without any fees. We also plan to launch paid plans in the future for users who need more advanced features.",
+                
+                // Footer
+                footer_links_title: "Quick Links",
+                footer_legal_title: "Legal",
+                footer_contact_title: "Contact",
+                footer_privacy: "Privacy Policy",
+                footer_terms: "Terms of Service",
+                footer_twitter: "Twitter",
+                footer_linkedin: "LinkedIn",
+                footer_email: "Email",
+                footer_copyright: "© 2024 AIToolDetect. All rights reserved.",
+                
+                // AdSense
+                adsense_header: "Google AdSense Ad Space",
+                adsense_header_desc: "728x90 or responsive ad unit",
+                adsense_middle: "Google AdSense Ad Space",
+                adsense_middle_desc: "300x250 or responsive ad unit",
+                adsense_blog: "Google AdSense Ad Space",
+                adsense_blog_desc: "300x600 or responsive ad unit",
+                
+                // Articles
+                article1_title: "Can AI Detection Tools Like AIToolDetect Detect Everything?",
+                article1_excerpt: "With all the talk about ChatGPT and artificial intelligence, machine-written content is everywhere. We used to be able to tell the difference, but now it's become difficult...",
+                article2_title: "5 Tips to Make Your Writing More Human (Even If You Use AI)",
+                article2_excerpt: "With all the content being written by machines, how can you make your writing unique and different? Whether you're a student or writing content online...",
+                article3_title: "The Future of AI: Will It Replace Content Writers or Help Them?",
+                article3_excerpt: "Have you ever thought about our future with artificial intelligence? Will we really wake up one day to find AI writing everything...",
+                article4_title: "The Importance of Plagiarism Detection Tools for Maintaining Your Online Credibility",
+                article4_excerpt: "In the internet world, content is king, but unfortunately, fake and copied content is also widespread. Whether you're a student writing research..."
+            },
+            fr: {
+                // Navigation
+                nav_home: "Accueil",
+                nav_humanizer: "Humaniseur de Texte",
+                nav_blog: "Blog",
+                nav_about: "À Propos",
+                nav_contact: "Contact",
+                nav_faq: "FAQ",
+                
+                // Hero section
+                hero_title: "Outil Avancé pour Détecter le Texte Généré par IA avec 95% de Précision",
+                hero_description: "Détectez le contenu généré par IA avec jusqu'à 95% de précision en utilisant une analyse avancée de plus de 50 critères différents.",
+                hero_cta: "Commencer l'Analyse",
+                
+                // Stats
+                stat_accuracy: "Précision d'Analyse",
+                stat_criteria: "Critères d'Analyse",
+                stat_analyzed: "Textes Analysés",
+                
+                // Tabs
+                tab_ai_detector: "Outils de Détection IA",
+                tab_plagiarism: "Vérification de Plagiat",
+                tab_analyzer: "Analyse de Contenu",
+                
+                // Placeholders
+                ai_detector_placeholder: "Collez le texte ici pour détecter le contenu généré par IA...",
+                plagiarism_placeholder: "Collez le texte ici pour vérifier le plagiat...",
+                content_analyzer_placeholder: "Collez le texte ici pour analyser la qualité et les caractéristiques du contenu...",
+                humanize_placeholder: "Collez le texte ici pour l'humaniser...",
+                
+                // Buttons
+                analyze_btn: "Analyser le Texte",
+                check_plagiarism_btn: "Vérifier le Plagiat",
+                analyze_content_btn: "Analyser le Contenu",
+                humanize_btn: "Humaniser le Texte",
+                
+                // Analysis results
+                analysis_status: "Analyse du texte... Cela peut prendre quelques secondes",
+                analysis_result_label: "Résultat de l'Analyse:",
+                human_text: "Texte écrit par un humain",
+                ai_text: "Texte écrit par IA",
+                word_count_label: "Nombre de Mots",
+                sentence_count_label: "Nombre de Phrases",
+                avg_sentence_length_label: "Longueur Moyenne des Phrases",
+                confidence_label: "Confiance de l'Analyse",
+                
+                // Plagiarism results
+                plagiarism_status: "Vérification du texte... Cela peut prendre quelques secondes",
+                plagiarism_result_label: "Résultat de la Vérification de Plagiat:",
+                similarity_label: "Taux de Similarité",
+                originality_label: "Taux d'Originalité",
+                sources_label: "Sources Similaires",
+                
+                // Content analysis results
+                content_analysis_status: "Analyse du contenu...",
+                content_analysis_label: "Analyse du Contenu:",
+                reading_level_label: "Niveau de Lecture",
+                emotional_bias_label: "Biais Émotionnel",
+                keyword_density_label: "Densité des Mots-clés",
+                
+                // Humanizer
+                humanizer_title: "Humaniseur de Texte",
+                humanizer_description: "Convertissez le texte généré par IA en contenu plus naturel et humain.",
+                humanize_status: "Humanisation du texte...",
+                humanized_result_label: "Texte Humanisé:",
+                
+                // Features
+                why_choose_title: "Pourquoi Choisir Notre Outil?",
+                feature_instant_title: "Résultats Instantanés",
+                feature_instant_desc: "Obtenez des résultats d'analyse précis en quelques secondes",
+                feature_advanced_title: "Analyse Avancée",
+                feature_advanced_desc: "Algorithmes intelligents analysant plus de 50 critères différents",
+                feature_privacy_title: "Confidentialité Complète",
+                feature_privacy_desc: "Vos textes ne sont pas stockés ou partagés avec des tiers",
+                
+                // Blog
+                blog_title: "Blog",
+                blog_description: "Derniers articles et actualités sur l'intelligence artificielle et l'analyse de texte.",
+                read_more: "Lire Plus",
+                back_to_blog: "Retour au Blog",
+                
+                // About
+                about_title: "À Propos de Nous",
+                about_p1: "AIToolDetect est une plateforme avancée spécialisée dans la détection de texte généré par IA. Nous sommes une équipe d'experts en intelligence artificielle et analyse de texte, travaillant au développement d'outils précis et fiables pour aider les utilisateurs à distinguer entre le contenu humain et généré par IA.",
+                about_p2: "Notre entreprise a été fondée en 2023 en réponse au besoin croissant d'outils de détection IA face à l'adoption généralisée de technologies comme ChatGPT et GPT-4. Nous croyons en l'importance de la transparence et de l'authenticité dans le contenu numérique, et nous nous efforçons de fournir les outils nécessaires pour maintenir la qualité et la crédibilité du contenu.",
+                about_p3: "Notre vision est d'être des leaders mondiaux dans la détection de contenu généré par IA, aidant les institutions éducatives, les entreprises et les individus à maintenir l'authenticité et la qualité du contenu.",
+                
+                // Contact
+                contact_title: "Contactez-Nous",
+                contact_description: "Nous sommes là pour vous aider! Si vous avez des questions ou des suggestions, n'hésitez pas à nous contacter.",
+                contact_name_label: "Nom",
+                contact_email_label: "Email",
+                contact_subject_label: "Sujet",
+                contact_message_label: "Message",
+                contact_send_btn: "Envoyer le Message",
+                contact_success: "Merci pour votre message! Nous vous contacterons dès que possible.",
+                
+                // FAQ
+                faq_title: "Questions Fréquemment Posées",
+                faq1_question: "Quelle est la précision de l'outil de détection IA?",
+                faq1_answer: "Notre outil atteint jusqu'à 95% de précision dans la détection de texte généré par IA. Nous utilisons des algorithmes avancés qui analysent plus de 50 critères différents pour déterminer si un texte a été écrit par un humain ou une machine.",
+                faq2_question: "Les textes que j'analyse sont-ils sauvegardés?",
+                faq2_answer: "Non, nous respectons complètement votre vie privée. Tous les textes que vous analysez ne sont pas sauvegardés ou stockés sur nos serveurs. Le texte est traité uniquement pour l'analyse puis immédiatement supprimé.",
+                faq3_question: "Quels types de textes peuvent être analysés?",
+                faq3_answer: "Notre outil peut analyser tous types de textes dans différentes langues, y compris articles, documents de recherche, contenu marketing, publications sur les réseaux sociaux, et plus encore.",
+                faq4_question: "Le service est-il gratuit?",
+                faq4_answer: "Oui, nous offrons un service gratuit pour l'utilisation de base. Vous pouvez analyser des textes sans frais. Nous prévoyons également de lancer des plans payants à l'avenir pour les utilisateurs qui ont besoin de fonctionnalités plus avancées.",
+                
+                // Footer
+                footer_links_title: "Liens Rapides",
+                footer_legal_title: "Légal",
+                footer_contact_title: "Contact",
+                footer_privacy: "Politique de Confidentialité",
+                footer_terms: "Conditions d'Utilisation",
+                footer_twitter: "Twitter",
+                footer_linkedin: "LinkedIn",
+                footer_email: "Email",
+                footer_copyright: "© 2024 AIToolDetect. Tous droits réservés.",
+                
+                // AdSense
+                adsense_header: "Espace Publicitaire Google AdSense",
+                adsense_header_desc: "Unité publicitaire 728x90 ou responsive",
+                adsense_middle: "Espace Publicitaire Google AdSense",
+                adsense_middle_desc: "Unité publicitaire 300x250 ou responsive",
+                adsense_blog: "Espace Publicitaire Google AdSense",
+                adsense_blog_desc: "Unité publicitaire 300x600 ou responsive",
+                
+                // Articles
+                article1_title: "Les Outils de Détection IA Comme AIToolDetect Peuvent-ils Tout Détecter?",
+                article1_excerpt: "Avec tout ce qu'on entend sur ChatGPT et l'intelligence artificielle, le contenu écrit par machine est partout. Avant, on pouvait faire la différence, mais maintenant c'est devenu difficile...",
+                article2_title: "5 Conseils pour Rendre Votre Écriture Plus Humaine (Même Si Vous Utilisez l'IA)",
+                article2_excerpt: "Avec tout le contenu écrit par les machines, comment pouvez-vous rendre votre écriture unique et différente? Que vous soyez étudiant ou que vous écriviez du contenu en ligne...",
+                article3_title: "L'Avenir de l'IA: Va-t-elle Remplacer les Rédacteurs de Contenu ou les Aider?",
+                article3_excerpt: "Avez-vous déjà pensé à notre avenir avec l'intelligence artificielle? Allons-nous vraiment nous réveiller un jour pour découvrir que l'IA écrit tout...",
+                article4_title: "L'Importance des Outils de Détection de Plagiat pour Maintenir Votre Crédibilité en Ligne",
+                article4_excerpt: "Dans le monde d'internet, le contenu est roi, mais malheureusement, le contenu faux et copié est aussi répandu. Que vous soyez étudiant écrivant une recherche..."
+            }
+        };
+
+        let currentLanguage = 'ar';
+
+        // Language change function
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            const html = document.documentElement;
+            
+            // Update HTML attributes
+            html.setAttribute('lang', lang);
+            html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+            
+            // Update all translatable elements
+            const elements = document.querySelectorAll('[data-translate]');
+            elements.forEach(element => {
+                const key = element.getAttribute('data-translate');
+                if (translations[lang] && translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // Update placeholders
+            const placeholderElements = document.querySelectorAll('[data-translate-placeholder]');
+            placeholderElements.forEach(element => {
+                const key = element.getAttribute('data-translate-placeholder');
+                if (translations[lang] && translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+            
+            // Update document title
+            const titleKey = lang === 'ar' ? 'AIToolDetect - كشف النصوص المكتوبة بالذكاء الاصطناعي بدقة 95%' :
+                            lang === 'en' ? 'AIToolDetect - Detect AI-Generated Text with 95% Accuracy' :
+                            'AIToolDetect - Détecter le Texte Généré par IA avec 95% de Précision';
+            document.title = titleKey;
+        }
+
+        // Show section function
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('main > section');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show target section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+            
+            // Update URL hash
+            window.location.hash = sectionId;
+        }
+
+        // Scroll to analyzer function
+        function scrollToAnalyzer() {
+            const analyzerTool = document.getElementById('analyzer-tool');
+            if (analyzerTool) {
+                analyzerTool.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Tab switching function
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const targetTab = this.getAttribute('data-tab');
+                    
+                    // Remove active class from all tabs and contents
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and corresponding content
+                    this.classList.add('active');
+                    const targetContent = document.getElementById(targetTab);
+                    if (targetContent) {
+                        targetContent.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        // Text analysis function
+        function analyzeText() {
+            const textInput = document.getElementById('textInput');
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                alert(currentLanguage === 'ar' ? 'يرجى إدخال نص للتحليل' : 
+                      currentLanguage === 'en' ? 'Please enter text to analyze' : 
+                      'Veuillez saisir du texte à analyser');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('result');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const analysisResult = document.getElementById('analysisResult');
+            
+            // Show result container and loading spinner
+            resultDiv.classList.remove('hidden');
+            loadingSpinner.classList.remove('hidden');
+            analysisResult.classList.add('hidden');
+            
+            // Simulate analysis
+            setTimeout(() => {
+                // Hide loading spinner
+                loadingSpinner.classList.add('hidden');
+                
+                // Calculate basic statistics
+                const words = text.split(/\s+/).filter(word => word.length > 0);
+                const sentences = text.split(/[.!?]+/).filter(sentence => sentence.trim().length > 0);
+                const wordCount = words.length;
+                const sentenceCount = sentences.length;
+                const avgSentenceLength = sentenceCount > 0 ? Math.round(wordCount / sentenceCount) : 0;
+                
+                // Simulate AI detection (random for demo)
+                const aiPercentage = Math.floor(Math.random() * 100);
+                const confidence = Math.floor(Math.random() * 30) + 70; // 70-100%
+                
+                // Update results
+                document.getElementById('aiPercentage').textContent = aiPercentage + '%';
+                document.getElementById('wordCount').textContent = wordCount;
+                document.getElementById('sentenceCount').textContent = sentenceCount;
+                document.getElementById('avgSentenceLength').textContent = avgSentenceLength;
+                document.getElementById('confidence').textContent = confidence + '%';
+                
+                // Update human/AI text
+                const humanTextElement = document.getElementById('humanText');
+                if (aiPercentage > 50) {
+                    humanTextElement.textContent = translations[currentLanguage]['ai_text'] || 'النص مكتوب بواسطة الذكاء الاصطناعي';
+                } else {
+                    humanTextElement.textContent = translations[currentLanguage]['human_text'] || 'النص مكتوب بواسطة إنسان';
+                }
+                
+                // Show analysis result
+                analysisResult.classList.remove('hidden');
+            }, 2000);
+        }
+
+        // Plagiarism check function
+        function checkPlagiarism() {
+            const textInput = document.getElementById('plagiarismInput');
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                alert(currentLanguage === 'ar' ? 'يرجى إدخال نص للفحص' : 
+                      currentLanguage === 'en' ? 'Please enter text to check' : 
+                      'Veuillez saisir du texte à vérifier');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('plagiarismResult');
+            const loadingSpinner = document.getElementById('plagiarismSpinner');
+            const plagiarismDetails = document.getElementById('plagiarismDetails');
+            
+            // Show result container and loading spinner
+            resultDiv.classList.remove('hidden');
+            loadingSpinner.classList.remove('hidden');
+            plagiarismDetails.classList.add('hidden');
+            
+            // Simulate plagiarism check
+            setTimeout(() => {
+                // Hide loading spinner
+                loadingSpinner.classList.add('hidden');
+                
+                // Simulate results
+                const similarity = Math.floor(Math.random() * 30); // 0-30%
+                const originality = 100 - similarity;
+                const sources = Math.floor(Math.random() * 5);
+                
+                // Update results
+                document.getElementById('similarity').textContent = similarity + '%';
+                document.getElementById('originality').textContent = originality + '%';
+                document.getElementById('sources').textContent = sources;
+                
+                // Show plagiarism details
+                plagiarismDetails.classList.remove('hidden');
+            }, 2500);
+        }
+
+        // Content analysis function
+        function analyzeContent() {
+            const textInput = document.getElementById('contentInput');
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                alert(currentLanguage === 'ar' ? 'يرجى إدخال نص للتحليل' : 
+                      currentLanguage === 'en' ? 'Please enter text to analyze' : 
+                      'Veuillez saisir du texte à analyser');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('contentResult');
+            const loadingSpinner = document.getElementById('contentSpinner');
+            const contentDetails = document.getElementById('contentDetails');
+            
+            // Show result container and loading spinner
+            resultDiv.classList.remove('hidden');
+            loadingSpinner.classList.remove('hidden');
+            contentDetails.classList.add('hidden');
+            
+            // Simulate content analysis
+            setTimeout(() => {
+                // Hide loading spinner
+                loadingSpinner.classList.add('hidden');
+                
+                // Simulate results
+                const readingLevel = Math.floor(Math.random() * 12) + 1; // 1-12
+                const emotionalBias = Math.floor(Math.random() * 100);
+                const keywordDensity = Math.floor(Math.random() * 10) + 1;
+                
+                // Update results
+                document.getElementById('readingLevel').textContent = readingLevel;
+                document.getElementById('emotionalBias').textContent = emotionalBias + '%';
+                document.getElementById('keywordDensity').textContent = keywordDensity + '%';
+                
+                // Show content details
+                contentDetails.classList.remove('hidden');
+            }, 2000);
+        }
+
+        // Humanize text function
+        function humanizeText() {
+            const textInput = document.getElementById('humanizeInput');
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                alert(currentLanguage === 'ar' ? 'يرجى إدخال نص للتحويل' : 
+                      currentLanguage === 'en' ? 'Please enter text to humanize' : 
+                      'Veuillez saisir du texte à humaniser');
+                return;
+            }
+            
+            const resultDiv = document.getElementById('humanizeResult');
+            const loadingSpinner = document.getElementById('humanizeSpinner');
+            const humanizedText = document.getElementById('humanizedText');
+            const humanizedOutput = document.getElementById('humanizedOutput');
+            
+            // Show result container and loading spinner
+            resultDiv.classList.remove('hidden');
+            loadingSpinner.classList.remove('hidden');
+            humanizedText.classList.add('hidden');
+            
+            // Simulate humanization
+            setTimeout(() => {
+                // Hide loading spinner
+                loadingSpinner.classList.add('hidden');
+                
+                // Simple humanization simulation (add some variations)
+                let humanizedTextContent = text;
+                humanizedTextContent = humanizedTextContent.replace(/\./g, '. ');
+                humanizedTextContent = humanizedTextContent.replace(/,/g, ', ');
+                humanizedTextContent = humanizedTextContent.replace(/\s+/g, ' ');
+                
+                // Update result
+                humanizedOutput.value = humanizedTextContent;
+                
+                // Show humanized text
+                humanizedText.classList.remove('hidden');
+            }, 3000);
+        }
+
+        // FAQ toggle function
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const isOpen = answer.style.display === 'block';
+            
+            // Close all FAQ answers
+            document.querySelectorAll('.faq-answer').forEach(a => {
+                a.style.display = 'none';
+            });
+            document.querySelectorAll('.faq-question span:last-child').forEach(s => {
+                s.textContent = '+';
+            });
+            
+            // Toggle current FAQ
+            if (!isOpen) {
+                answer.style.display = 'block';
+                element.querySelector('span:last-child').textContent = '-';
+            } else {
+                answer.style.display = 'none';
+                element.querySelector('span:last-child').textContent = '+';
+            }
+        }
+
+        // Contact form submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const successMessage = translations[currentLanguage]['contact_success'] || 'شكرًا لرسالتك! سنقوم بالتواصل معك في أقرب وقت ممكن.';
+                    alert(successMessage);
+                    this.reset();
+                });
+            }
+        });
+
+        // Handle URL hash on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                showSection(hash);
+            } else {
+                showSection('home');
+            }
+        });
+
+        // Handle browser back/forward buttons
+        window.addEventListener('hashchange', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash) {
+                showSection(hash);
+            } else {
+                showSection('home');
+            }
+        });
+    </script>
+</body>
+</html>
